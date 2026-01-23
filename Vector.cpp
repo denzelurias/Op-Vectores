@@ -58,6 +58,17 @@ void Vector::capturarVector() {
     }
 }
 
+long double Vector::obtenerComponente(int i) const{
+    if (i < 0 || i > (*this).obtenerDim()) throw "Índice fuera de rango";
+
+    return (*this)._componente[i];
+}
+
+void Vector::establecerComponente(int i, long double valor) {
+    if (i < 0 || i > (*this).obtenerDim()) throw "Índice fuera de rango";
+
+    (*this)._componente[i] = valor;
+}
 
 Vector Vector::suma(Vector v2) const{
     if ((*this).obtenerDim() != v2.obtenerDim()) {
@@ -113,7 +124,7 @@ Vector Vector::multiplicar(long double escalar) const{
     return v2;
 }
 
-long double Vector::magnitud() const{
+long double Vector::magnitud() const {
     long double suma_cuadrados{0};
     for (int i{0}; i < (*this).obtenerDim(); i++) {
         suma_cuadrados += (*this)._componente[i] * (*this)._componente[i];
@@ -136,4 +147,8 @@ long double Vector::operator*(Vector v) const {
 
 Vector Vector::operator*(long double escalar) const {
     return (*this).multiplicar(escalar);
+}
+
+Vector operator*(long double escalar, Vector v) {
+    return v * escalar;
 }

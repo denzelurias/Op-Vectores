@@ -8,6 +8,7 @@
 #define MAX_DIM 100
 
 class Vector {
+    friend Vector operator*(long double escalar, Vector v);
 public:
     Vector();
     Vector(int dimension);
@@ -17,6 +18,9 @@ public:
     int obtenerDim() const;
     void imprimirVector() const;
     void capturarVector();
+
+    long double obtenerComponente(int i)  const;
+    void establecerComponente(int i, long double valor);
 
     Vector suma(Vector v2) const;
     Vector resta(Vector v2) const;
@@ -33,6 +37,5 @@ private:
     int _dim;
     long double _componente[MAX_DIM];
 };
-
 
 #endif //OP_VECTORES_VECTOR_H

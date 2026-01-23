@@ -43,6 +43,10 @@ int main() {
         std::cout << "Para v: " << v.magnitud() << '\n';
         std::cout << "Para u: " << u.magnitud() << '\n';
 
+        Vector x = v + 3;
+
+        x.imprimirVector();
+
     }
     catch (const char* mensaje) {
         std::cerr << "Error: " << mensaje << '\n';
