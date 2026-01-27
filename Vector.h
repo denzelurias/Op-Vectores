@@ -5,10 +5,15 @@
 #ifndef OP_VECTORES_VECTOR_H
 #define OP_VECTORES_VECTOR_H
 
+#include <iostream>
+
 #define MAX_DIM 100
+#define DEFAULT_DIM 3
 
 class Vector {
     friend Vector operator*(long double escalar, Vector v);
+    friend std::ostream &operator<<(std::ostream &salida, Vector v);
+    friend std::istream & operator>>(std::istream &entrada, Vector &v);
 public:
     Vector();
     Vector(int dimension);
@@ -34,6 +39,8 @@ public:
     Vector operator*(long double escalar) const;
     long double operator[](int i) const;
     long double & operator[](int i);
+    Vector &operator++(); // Preincremento
+    const Vector operator++(int); //Postincremento
 
 private:
     int _dim;

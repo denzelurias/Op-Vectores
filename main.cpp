@@ -10,6 +10,7 @@ int main() {
     try {
         std::cout << "Introduzca la dimension de los vectores: ";
         short n;
+
         std::cin >> n;
 
         Vector v(n);
@@ -57,6 +58,30 @@ int main() {
 
         std::cout << "Imprimiendo x después de moodificar su primer componente:\n";
         x.imprimirVector();
+
+
+        std::cout << "Imprimiendo v antes y después de usar el operador ++ (pre):\n";
+        v.imprimirVector();
+        ++v;
+        v.imprimirVector();
+
+        std::cout << "Asignando v a ++y:\n";
+        Vector y(n);
+        ++y = v;
+        y.imprimirVector();
+
+        std::cout << "Imprimimos v y luego asignamos v++ a v:\n";
+        v.imprimirVector();
+        v = v++;
+        v.imprimirVector();
+
+        std::cout << "Imprimiendo v con el operador << \n";
+        std::cout << v << '\n';
+
+        std::cout << "Leyendo un componente con el operador >>:\n";
+        Vector z(3);
+        std::cin >> z;
+        std::cout << z << '\n';
     }
     catch (const char* mensaje) {
         std::cerr << "Error: " << mensaje << '\n';

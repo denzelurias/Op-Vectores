@@ -3,8 +3,6 @@
  * Denzel Urias
  * 14/01/26
  */
-
-#include "iostream"
 #include "Vector.h"
 #include <cmath>
 
@@ -161,4 +159,41 @@ long double & Vector::operator[](int i) {
     if (i < 0 || i > (*this).obtenerDim()) throw "Índice fuera de rango";
 
     return (*this)._componente[i];
+}
+
+Vector &Vector::operator++() {
+    for (int i{0}; i < (*this).obtenerDim(); i++) {
+        ++(*this)[i];
+    }
+
+    return *this;
+}
+
+const Vector Vector::operator++(int) {
+    Vector v = *this;
+
+    for (int i{0}; i < (*this).obtenerDim(); i++) {
+        ++(*this)[i];
+    }
+
+    return v;
+}
+
+std::ostream &operator<<(std::ostream &salida, Vector v) {
+    salida << "<";
+    for (int i{0}; i < v.obtenerDim(); i++) {
+        salida << v[i] << ", ";
+    }
+    salida << "\b\b>";
+
+    return salida;
+}
+
+std::istream & operator>>(std::istream &entrada, Vector &v) {
+    for (int i{0}; i < v.obtenerDim(); i++) {
+        std::cout << "Compontente " << i + 1 << ':';
+        entrada >> v[i];
+    }
+
+    return entrada;
 }
