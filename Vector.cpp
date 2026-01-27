@@ -152,3 +152,13 @@ Vector Vector::operator*(long double escalar) const {
 Vector operator*(long double escalar, Vector v) {
     return v * escalar;
 }
+
+long double Vector::operator[](int i) const{
+    return obtenerComponente(i);
+}
+
+long double & Vector::operator[](int i) {
+    if (i < 0 || i > (*this).obtenerDim()) throw "Índice fuera de rango";
+
+    return (*this)._componente[i];
+}

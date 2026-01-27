@@ -32,6 +32,8 @@ public:
     Vector operator-(Vector v) const;
     long double operator*(Vector v) const;
     Vector operator*(long double escalar) const;
+    long double operator[](int i) const;
+    long double & operator[](int i);
 
 private:
     int _dim;

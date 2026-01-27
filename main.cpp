@@ -45,8 +45,18 @@ int main() {
 
         Vector x = v + 3;
 
+        std::cout << "Imprimiendo vector x: \n";
         x.imprimirVector();
+        std::cout << "Imprimiendo primer componente de x con método: \n";
+        std::cout << x.obtenerComponente(0) << '\n';
+        std::cout << "Imprimiendo primer componente de x con operador [] \n";
+        std::cout << x[0] << '\n';
 
+        //Modificando primera componente de x
+        x[0] = 2;
+
+        std::cout << "Imprimiendo x después de moodificar su primer componente:\n";
+        x.imprimirVector();
     }
     catch (const char* mensaje) {
         std::cerr << "Error: " << mensaje << '\n';
