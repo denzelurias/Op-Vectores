@@ -22,10 +22,17 @@ int main() {
         std::cout << "Capturando las " << u.obtenerDim() << " componentes del segundo vector.\n";
         u.capturarVector();
 
+
+        std::cout << v.obtenerDim() << " " << u.obtenerDim() << '\n';
+
         std::cout << "El vector resultante de su suma (con método) es:\n";
         (v.suma(u)).imprimirVector();
+        (v.suma(u)).imprimirVector();
+        std::cout << v.suma(u) << '\n';
+
         std::cout << "El vector resultante de su suma (con operador) es:\n";
         (v + u).imprimirVector();
+        std::cout << v + u << '\n';
 
         std::cout << "El vector resultante de su resta (con método) es:\n";
         (v.resta(u)).imprimirVector();
@@ -60,19 +67,20 @@ int main() {
         x.imprimirVector();
 
 
-        std::cout << "Imprimiendo v antes y después de usar el operador ++ (pre):\n";
+        std::cout << "Probando el constructor de copias:\n";
+        std::cout << "Imprimiendo v:\n";
         v.imprimirVector();
+        std::cout << "Usando el operador (pre) ++:\n";
         ++v;
         v.imprimirVector();
 
         std::cout << "Asignando v a ++y:\n";
-        Vector y(n);
-        ++y = v;
+        Vector y(v);
         y.imprimirVector();
 
         std::cout << "Imprimimos v y luego asignamos v++ a v:\n";
         v.imprimirVector();
-        v = v++;
+        v++;
         v.imprimirVector();
 
         std::cout << "Imprimiendo v con el operador << \n";
@@ -82,6 +90,18 @@ int main() {
         Vector z(3);
         std::cin >> z;
         std::cout << z << '\n';
+
+        std::cout << "Ahora tenemos a v: " << v << " y a u: " << u << '\n';
+        std::cout << "Creamos a s(u + v):\n";
+        Vector s(u + v);
+        std::cout << s << '\n';
+        std::cout << "Pero si asignamos s = u + v:\n";
+        s = u + v;
+        std::cout << s << '\n';
+
+        std::cout << "Redimensionamos a v con n + 2:\n";
+        v.redimensionar(n+2);
+        std::cout << "v = " << v << '\n';
     }
     catch (const char* mensaje) {
         std::cerr << "Error: " << mensaje << '\n';
